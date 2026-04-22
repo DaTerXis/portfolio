@@ -1,0 +1,97 @@
+# 🛋️ Paul Ramet — Portfolio 3D
+
+Portfolio interactif en 3D built with React Three Fiber. Une chambre cozy avec 7 objets cliquables.
+
+## Stack
+
+- **React 18** + **Vite**
+- **React Three Fiber** + **@react-three/drei** (3D)
+- **TailwindCSS** (UI)
+- **Framer Motion** (animations)
+- **GSAP** (animations caméra)
+- **Zustand** (state global)
+
+## Installation
+
+```bash
+# 1. Créer la structure (depuis la racine du projet)
+npm install
+
+# 2. Lancer en développement
+npm run dev
+
+# 3. Build de production
+npm run build
+
+# 4. Preview du build
+npm run preview
+
+# 5. Déployer sur GitHub Pages
+npm run deploy
+```
+
+## Configuration GitHub Pages
+
+1. Crée un repo GitHub `portfolio` (ou le nom de ton choix)
+2. Dans `vite.config.js`, change `base: '/portfolio/'` par `base: '/<nom-du-repo>/'`
+3. Dans `index.html`, remplace toutes les URLs `DaTerXis.github.io/portfolio` par les tiennes
+4. Lance `npm run deploy`
+
+## Personnalisation
+
+Toutes les données modifiables sont dans **`src/data/projects.js`** :
+
+- `PROJECTS` — les 6 projets (description, tags, liens, couleurs)
+- `PERSONAL` — tes infos (nom, email, photo, etc.)
+- `SKILLS` — tes compétences
+- `LEARNING` — ta réflexion sur l'apprentissage
+- `EXPERIENCES` — expériences hors école
+
+## Assets à ajouter dans `public/`
+
+```
+public/
+├── photo.jpg          ← ta photo de profil
+├── cv.pdf             ← ton CV
+├── og-image.jpg       ← image Open Graph (1200×630)
+└── favicon.svg        ← favicon
+```
+
+## Contact formulaire (EmailJS)
+
+Pour activer l'envoi réel du formulaire :
+
+```bash
+npm install @emailjs/browser
+```
+
+Puis dans `src/ui/LaptopPanel.jsx`, onglet Contact, décommente le bloc EmailJS et remplis tes IDs.
+
+## Structure des dossiers
+
+```
+src/
+├── scene/
+│   ├── Scene3D.jsx          # Canvas principal
+│   ├── Lights.jsx           # Éclairage chaud
+│   ├── Camera.jsx           # Contrôle caméra GSAP
+│   └── objects/
+│       ├── InteractiveObject.jsx  # HOC pour les objets cliquables
+│       └── RoomObjects.jsx        # Tous les objets 3D
+├── ui/
+│   ├── Modal.jsx            # Wrapper modal réutilisable
+│   ├── PanelManager.jsx     # Routeur de panels
+│   ├── ProjectPanel.jsx     # Panel générique projets
+│   └── LaptopPanel.jsx      # Panel À propos / Contact
+├── components/
+│   ├── atoms/
+│   │   ├── Nav2D.jsx        # Navigation flottante
+│   │   └── LoadingScreen.jsx
+│   └── MobilePortfolio.jsx  # Version mobile 2D
+├── hooks/
+│   └── useMobile.js
+├── store/
+│   └── useStore.js          # État global Zustand
+└── data/
+    └── projects.js          # ⭐ TOUTES LES DONNÉES ICI
+```
