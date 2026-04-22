@@ -53,16 +53,6 @@ export function InteractiveObject({
       .call(() => setActivePanel(panelId))
   }, [panelId, setActivePanel])
 
-  // Animation de flottaison au hover
-  useFrame(({ clock }) => {
-    if (!groupRef.current) return
-    if (hovered) {
-      groupRef.current.position.y =
-        baseY.current + Math.sin(clock.elapsedTime * floatSpeed * 2) * floatAmplitude
-    }
-    // Rotation très légère en permanence
-    groupRef.current.rotation.y += 0.002
-  })
 
   return (
     <group

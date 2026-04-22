@@ -3,12 +3,6 @@ import { InteractiveObject } from './InteractiveObject'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 
-// ─── Matériaux réutilisables ───────────────────────────────────
-const woodMat = { color: '#8B5E3C', roughness: 0.8, metalness: 0 }
-const darkWoodMat = { color: '#5C3A1E', roughness: 0.9, metalness: 0 }
-const wallMat = { color: '#F5E6D3', roughness: 1 }
-const floorMat = { color: '#C4956A', roughness: 0.6 }
-
 // ─────────────────────────────────────────────────────────────
 //  CHAMBRE — murs, sol, plafond
 // ─────────────────────────────────────────────────────────────
@@ -16,13 +10,13 @@ export function Room() {
   return (
     <group>
       {/* Sol parquet */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[12, 10]} />
-        <meshStandardMaterial {...floorMat} />
+        <meshStandardMaterial color="#C4956A" roughness={0.6} />
       </mesh>
 
-      {/* Mur du fond */}
-      <mesh position={[0, 2.5, -4]} receiveShadow>
+      {/* Mur du fond (derrière) */}
+      <mesh position={[0, 2.5, -5]} receiveShadow>
         <planeGeometry args={[12, 6]} />
         <meshStandardMaterial color="#E8D5B7" roughness={1} />
       </mesh>
@@ -33,7 +27,7 @@ export function Room() {
         <meshStandardMaterial color="#DEC9A8" roughness={1} />
       </mesh>
 
-      {/* Mur droit */}
+      {/* Mur droit — simple, sans fenêtre ni tableau */}
       <mesh position={[6, 2.5, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow>
         <planeGeometry args={[10, 6]} />
         <meshStandardMaterial color="#DEC9A8" roughness={1} />
@@ -45,10 +39,42 @@ export function Room() {
         <meshStandardMaterial color="#F5EFE6" roughness={1} />
       </mesh>
 
-      {/* Plinthe sol */}
-      <mesh position={[0, 0.05, -3.95]}>
+      {/* Plinthe bas */}
+      <mesh position={[0, 0.05, -4.95]}>
         <boxGeometry args={[12, 0.1, 0.05]} />
         <meshStandardMaterial color="#C4A882" roughness={0.9} />
+      </mesh>
+      <mesh position={[-5.95, 0.05, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[10, 0.1, 0.05]} />
+        <meshStandardMaterial color="#C4A882" roughness={0.9} />
+      </mesh>
+      <mesh position={[5.95, 0.05, 0]} rotation={[0, -Math.PI / 2, 0]}>
+        <boxGeometry args={[10, 0.1, 0.05]} />
+        <meshStandardMaterial color="#C4A882" roughness={0.9} />
+      </mesh>
+
+      {/* Porte gauche (mur gauche) */}
+      <mesh position={[-5.93, 1.3, 1.5]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
+        <boxGeometry args={[1.6, 2.6, 0.06]} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.7} />
+      </mesh>
+      {/* Encadrement porte */}
+      <mesh position={[-5.93, 2.65, 1.5]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[1.7, 0.1, 0.08]} />
+        <meshStandardMaterial color="#6B4423" roughness={0.6} />
+      </mesh>
+      <mesh position={[-5.93, 1.3, 0.72]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[0.08, 2.7, 0.08]} />
+        <meshStandardMaterial color="#6B4423" roughness={0.6} />
+      </mesh>
+      <mesh position={[-5.93, 1.3, 2.28]} rotation={[0, Math.PI / 2, 0]}>
+        <boxGeometry args={[0.08, 2.7, 0.08]} />
+        <meshStandardMaterial color="#6B4423" roughness={0.6} />
+      </mesh>
+      {/* Poignée de porte */}
+      <mesh position={[-5.73, 1.3, 2.15]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.025, 0.025, 0.12, 12]} />
+        <meshStandardMaterial color="#D4A853" metalness={0.9} roughness={0.1} />
       </mesh>
     </group>
   )
@@ -59,33 +85,23 @@ export function Room() {
 // ─────────────────────────────────────────────────────────────
 export function Desk() {
   return (
-    <group position={[1.5, 0, -3]}>
+    <group position={[1.5, 0, -4.3]}>
       {/* Plateau */}
       <mesh position={[0, 0.82, 0]} castShadow receiveShadow>
         <boxGeometry args={[3.2, 0.06, 1.2]} />
-        <meshStandardMaterial {...woodMat} />
-      </mesh>
-      {/* Tiroir décoratif */}
-      <mesh position={[0.8, 0.65, 0.05]}>
-        <boxGeometry args={[0.8, 0.2, 0.05]} />
-        <meshStandardMaterial color="#7A5230" roughness={0.7} />
-      </mesh>
-      {/* Poignée tiroir */}
-      <mesh position={[0.8, 0.65, 0.09]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.2, 8]} />
-        <meshStandardMaterial color="#D4A853" metalness={0.8} roughness={0.2} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
       {/* 4 pieds */}
-      {[[-1.4, -0.5], [1.4, -0.5], [-1.4, 0.5], [1.4, 0.5]].map(([x, z], i) => (
-        <mesh key={i} position={[x, 0.4, z]} castShadow>
+      {[[-1.4, -0.48], [1.4, -0.48], [-1.4, 0.48], [1.4, 0.48]].map(([x, z], i) => (
+        <mesh key={i} position={[x, 0.41, z]} castShadow>
           <boxGeometry args={[0.08, 0.82, 0.08]} />
-          <meshStandardMaterial {...darkWoodMat} />
+          <meshStandardMaterial color="#5C3A1E" roughness={0.9} />
         </mesh>
       ))}
-      {/* Étagère sous le bureau */}
-      <mesh position={[0, 0.3, 0]}>
+      {/* Étagère basse */}
+      <mesh position={[0, 0.28, 0]}>
         <boxGeometry args={[2.8, 0.04, 0.9]} />
-        <meshStandardMaterial {...woodMat} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
     </group>
   )
@@ -96,36 +112,36 @@ export function Desk() {
 // ─────────────────────────────────────────────────────────────
 export function Bed() {
   return (
-    <group position={[-2.8, 0, -2]}>
+    <group position={[-3, 0, -2]}>
       {/* Cadre */}
-      <mesh position={[0, 0.3, 0]} castShadow receiveShadow>
-        <boxGeometry args={[2.2, 0.25, 3.5]} />
-        <meshStandardMaterial {...woodMat} />
+      <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
+        <boxGeometry args={[2.2, 0.28, 3.5]} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
       {/* Matelas */}
-      <mesh position={[0, 0.52, 0.1]} castShadow>
-        <boxGeometry args={[2.0, 0.2, 3.2]} />
+      <mesh position={[0, 0.5, 0.1]} castShadow>
+        <boxGeometry args={[2.0, 0.18, 3.2]} />
         <meshStandardMaterial color="#F0EAE0" roughness={0.9} />
       </mesh>
       {/* Couverture */}
-      <mesh position={[0, 0.65, 0.5]}>
+      <mesh position={[0, 0.62, 0.6]}>
         <boxGeometry args={[1.95, 0.1, 2.2]} />
         <meshStandardMaterial color="#8B6E4E" roughness={0.95} />
       </mesh>
       {/* Oreiller */}
-      <mesh position={[0, 0.68, -1.3]}>
-        <boxGeometry args={[1.6, 0.15, 0.55]} />
+      <mesh position={[0, 0.65, -1.3]}>
+        <boxGeometry args={[1.6, 0.13, 0.55]} />
         <meshStandardMaterial color="#F5F0E8" roughness={0.9} />
       </mesh>
       {/* Tête de lit */}
-      <mesh position={[0, 1.1, -1.85]} castShadow>
+      <mesh position={[0, 1.05, -1.85]} castShadow>
         <boxGeometry args={[2.2, 1.0, 0.12]} />
-        <meshStandardMaterial {...woodMat} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
       {/* Pied de lit */}
-      <mesh position={[0, 0.55, 1.85]}>
-        <boxGeometry args={[2.2, 0.5, 0.12]} />
-        <meshStandardMaterial {...woodMat} />
+      <mesh position={[0, 0.52, 1.85]}>
+        <boxGeometry args={[2.2, 0.52, 0.12]} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
     </group>
   )
@@ -136,16 +152,15 @@ export function Bed() {
 // ─────────────────────────────────────────────────────────────
 export function Shelf() {
   return (
-    <group position={[-4.5, 2.8, -3.9]}>
+    <group position={[-4.5, 2.8, -4.95]}>
       <mesh castShadow receiveShadow>
         <boxGeometry args={[2.5, 0.06, 0.35]} />
-        <meshStandardMaterial {...woodMat} />
+        <meshStandardMaterial color="#8B5E3C" roughness={0.8} />
       </mesh>
-      {/* Supports */}
-      {[-1, 1].map((x, i) => (
-        <mesh key={i} position={[x * 1.1, -0.2, 0.1]}>
-          <boxGeometry args={[0.05, 0.4, 0.05]} />
-          <meshStandardMaterial {...darkWoodMat} />
+      {[-1.1, 1.1].map((x, i) => (
+        <mesh key={i} position={[x, -0.22, 0.1]}>
+          <boxGeometry args={[0.05, 0.44, 0.06]} />
+          <meshStandardMaterial color="#5C3A1E" roughness={0.9} />
         </mesh>
       ))}
     </group>
@@ -153,79 +168,61 @@ export function Shelf() {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  FENÊTRE
-// ─────────────────────────────────────────────────────────────
-export function Window() {
-  return (
-    <group position={[5.95, 2.8, -1]}>
-      {/* Cadre extérieur */}
-      <mesh rotation={[0, -Math.PI / 2, 0]}>
-        <boxGeometry args={[2, 2.5, 0.1]} />
-        <meshStandardMaterial color="#D4B896" roughness={0.8} />
-      </mesh>
-      {/* Vitre */}
-      <mesh rotation={[0, -Math.PI / 2, 0]} position={[0, 0, -0.01]}>
-        <planeGeometry args={[1.7, 2.2]} />
-        <meshStandardMaterial
-          color="#87CEEB"
-          transparent
-          opacity={0.25}
-          roughness={0}
-          metalness={0.1}
-        />
-      </mesh>
-      {/* Rayons de lumière */}
-      <mesh rotation={[0, -Math.PI / 2, 0]} position={[0, 0, 0.01]}>
-        <planeGeometry args={[1.7, 2.2]} />
-        <meshStandardMaterial
-          color="#FFF5E4"
-          transparent
-          opacity={0.05}
-          emissive="#FFF5E4"
-          emissiveIntensity={0.3}
-        />
-      </mesh>
-      {/* Croisillon */}
-      <mesh rotation={[0, -Math.PI / 2, 0]} position={[0, 0, -0.005]}>
-        <boxGeometry args={[0.05, 2.2, 0.02]} />
-        <meshStandardMaterial color="#D4B896" />
-      </mesh>
-      <mesh rotation={[0, -Math.PI / 2, 0]} position={[0, 0, -0.005]}>
-        <boxGeometry args={[1.7, 0.05, 0.02]} />
-        <meshStandardMaterial color="#D4B896" />
-      </mesh>
-    </group>
-  )
-}
-
-// ─────────────────────────────────────────────────────────────
-//  CHAISE DE BUREAU
+//  CHAISE — pieds reliés correctement
 // ─────────────────────────────────────────────────────────────
 export function Chair() {
   return (
-    <group position={[1.5, 0, -1.6]}>
+    <group position={[1.5, 0, -2.4]}>
       {/* Assise */}
-      <mesh position={[0, 0.55, 0]} castShadow>
-        <boxGeometry args={[0.55, 0.08, 0.55]} />
+      <mesh position={[0, 0.52, 0]} castShadow>
+        <boxGeometry args={[0.55, 0.07, 0.55]} />
         <meshStandardMaterial color="#2D1B0E" roughness={0.9} />
       </mesh>
       {/* Dossier */}
-      <mesh position={[0, 1.0, -0.25]} castShadow>
-        <boxGeometry args={[0.5, 0.65, 0.06]} />
+      <mesh position={[0, 0.95, -0.25]} castShadow>
+        <boxGeometry args={[0.5, 0.62, 0.06]} />
         <meshStandardMaterial color="#2D1B0E" roughness={0.9} />
       </mesh>
-      {/* Pied central */}
-      <mesh position={[0, 0.25, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 0.5, 8]} />
-        <meshStandardMaterial color="#888" metalness={0.7} roughness={0.3} />
+      {/* Liaison dossier → assise */}
+      <mesh position={[0, 0.67, -0.25]}>
+        <boxGeometry args={[0.44, 0.06, 0.06]} />
+        <meshStandardMaterial color="#2D1B0E" roughness={0.9} />
       </mesh>
-      {/* Roulettes */}
-      {[[0.2, 0.2], [-0.2, 0.2], [0.2, -0.2], [-0.2, -0.2]].map(([x, z], i) => (
-        <mesh key={i} position={[x, 0.05, z]}>
-          <sphereGeometry args={[0.04, 8, 8]} />
-          <meshStandardMaterial color="#555" metalness={0.5} />
-        </mesh>
-      ))}
+
+      {/* Tige centrale (piston) */}
+      <mesh position={[0, 0.28, 0]}>
+        <cylinderGeometry args={[0.025, 0.025, 0.44, 10]} />
+        <meshStandardMaterial color="#777" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* Base étoile — 5 branches */}
+      {[0, 1, 2, 3, 4].map((i) => {
+        const angle = (i / 5) * Math.PI * 2
+        return (
+          <mesh
+            key={i}
+            position={[Math.cos(angle) * 0.22, 0.04, Math.sin(angle) * 0.22]}
+            rotation={[0, -angle, 0]}
+          >
+            <boxGeometry args={[0.44, 0.03, 0.04]} />
+            <meshStandardMaterial color="#666" metalness={0.6} roughness={0.4} />
+          </mesh>
+        )
+      })}
+
+      {/* Roulettes — au bout de chaque branche, bien connectées */}
+      {[0, 1, 2, 3, 4].map((i) => {
+        const angle = (i / 5) * Math.PI * 2
+        return (
+          <mesh
+            key={i}
+            position={[Math.cos(angle) * 0.38, 0.04, Math.sin(angle) * 0.38]}
+          >
+            <sphereGeometry args={[0.035, 8, 8]} />
+            <meshStandardMaterial color="#444" metalness={0.5} roughness={0.5} />
+          </mesh>
+        )
+      })}
     </group>
   )
 }
@@ -235,32 +232,29 @@ export function Chair() {
 // ─────────────────────────────────────────────────────────────
 export function Rug() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0.1]} position={[0, 0.005, 0]}>
-      <planeGeometry args={[4, 3]} />
-      <meshStandardMaterial color="#8B4513" roughness={1} opacity={0.85} transparent />
+    <mesh rotation={[-Math.PI / 2, 0, 0.1]} position={[0.5, 0.005, -1]}>
+      <planeGeometry args={[4.5, 3]} />
+      <meshStandardMaterial color="#8B4513" roughness={1} opacity={0.8} transparent />
     </mesh>
   )
 }
 
 // ─────────────────────────────────────────────────────────────
-//  LAMPE DE BUREAU (décorative)
+//  LAMPE DE BUREAU
 // ─────────────────────────────────────────────────────────────
 export function DeskLamp() {
   return (
-    <group position={[2.6, 0.85, -3.3]}>
-      {/* Base */}
+    <group position={[2.6, 0.85, -4.5]}>
       <mesh>
-        <cylinderGeometry args={[0.08, 0.12, 0.05, 12]} />
+        <cylinderGeometry args={[0.08, 0.12, 0.04, 12]} />
         <meshStandardMaterial color="#B8860B" metalness={0.7} roughness={0.3} />
       </mesh>
-      {/* Tige */}
-      <mesh position={[0, 0.25, 0]}>
-        <cylinderGeometry args={[0.015, 0.015, 0.5, 8]} />
+      <mesh position={[0, 0.28, 0]}>
+        <cylinderGeometry args={[0.014, 0.014, 0.52, 8]} />
         <meshStandardMaterial color="#B8860B" metalness={0.8} roughness={0.2} />
       </mesh>
-      {/* Abat-jour */}
-      <mesh position={[0, 0.55, 0]} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[0.18, 0.25, 12, 1, true]} />
+      <mesh position={[0, 0.56, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.17, 0.22, 12, 1, true]} />
         <meshStandardMaterial color="#F4A261" side={THREE.DoubleSide} roughness={0.7} />
       </mesh>
     </group>
@@ -268,26 +262,23 @@ export function DeskLamp() {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  PETITES PLANTES DÉCORATIVES (non interactives)
+//  PLANTES DÉCORATIVES
 // ─────────────────────────────────────────────────────────────
 export function DecorPlant({ position = [0, 0, 0], scale = 1 }) {
   return (
     <group position={position} scale={scale}>
-      {/* Pot */}
-      <mesh position={[0, 0.1, 0]}>
-        <cylinderGeometry args={[0.1, 0.08, 0.2, 12]} />
+      <mesh position={[0, 0.12, 0]}>
+        <cylinderGeometry args={[0.1, 0.08, 0.22, 12]} />
         <meshStandardMaterial color="#C1440E" roughness={0.9} />
       </mesh>
-      {/* Terre */}
-      <mesh position={[0, 0.21, 0]}>
+      <mesh position={[0, 0.24, 0]}>
         <cylinderGeometry args={[0.09, 0.09, 0.02, 12]} />
         <meshStandardMaterial color="#4A3728" roughness={1} />
       </mesh>
-      {/* Feuilles */}
       {[0, 1.2, 2.4].map((rot, i) => (
-        <mesh key={i} position={[Math.cos(rot) * 0.08, 0.38, Math.sin(rot) * 0.08]} rotation={[0.4, rot, 0.3]}>
-          <sphereGeometry args={[0.12, 8, 6]} />
-          <meshStandardMaterial color="#2D6A4F" roughness={0.8} />
+        <mesh key={i} position={[Math.cos(rot) * 0.08, 0.4, Math.sin(rot) * 0.08]} rotation={[0.4, rot, 0.3]}>
+          <sphereGeometry args={[0.13, 8, 6]} />
+          <meshStandardMaterial color={i % 2 === 0 ? '#2D6A4F' : '#40916C'} roughness={0.7} />
         </mesh>
       ))}
     </group>
@@ -295,35 +286,40 @@ export function DecorPlant({ position = [0, 0, 0], scale = 1 }) {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  OBJET 1 : CADENAS (Cybersécurité)
+//  OBJET 1 : CADENAS SUR LA PORTE (Cybersécurité)
+//  Positionné sur la porte du mur gauche
 // ─────────────────────────────────────────────────────────────
 export function Padlock() {
   return (
-    <InteractiveObject panelId="padlock" position={[-5.8, 1.5, -1.5]} floatAmplitude={0.03}>
-      <group>
-        {/* Corps du cadenas */}
+    <InteractiveObject
+      panelId="padlock"
+      position={[-5.62, 1.3, 2.1]}
+      floatAmplitude={0}
+      staticRotation={[0, Math.PI / 2, 0]}
+    >
+      <group rotation={[0, 0, 0]}>
+        {/* Corps principal du cadenas */}
         <mesh position={[0, 0, 0]} castShadow>
-          <boxGeometry args={[0.22, 0.22, 0.1]} />
-          <meshStandardMaterial color="#D4A853" metalness={0.8} roughness={0.2} />
+          <boxGeometry args={[0.13, 0.14, 0.07]} />
+          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.15} />
         </mesh>
-        {/* Arrondis sur le corps */}
-        <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.115, 0.115, 0.1, 16]} />
-          <meshStandardMaterial color="#D4A853" metalness={0.8} roughness={0.2} />
+        {/* Arrondi bas du corps */}
+        <mesh position={[0, -0.04, 0]}>
+          <cylinderGeometry args={[0.065, 0.065, 0.07, 16]} />
+          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.15} />
         </mesh>
         {/* Anse (U) */}
-        <mesh position={[0, 0.2, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.1, 0.025, 8, 16, Math.PI]} />
-          <meshStandardMaterial color="#B8860B" metalness={0.9} roughness={0.1} />
-        </mesh>
-        {/* Serrure */}
-        <mesh position={[0, -0.02, 0.06]}>
-          <cylinderGeometry args={[0.025, 0.025, 0.02, 8]} />
-          <meshStandardMaterial color="#8B6914" metalness={0.7} roughness={0.3} />
+        <mesh position={[0, 0.13, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.055, 0.018, 8, 16, Math.PI]} />
+          <meshStandardMaterial color="#B8860B" metalness={0.92} roughness={0.08} />
         </mesh>
         {/* Trou de serrure */}
-        <mesh position={[0, -0.05, 0.065]}>
-          <boxGeometry args={[0.015, 0.025, 0.01]} />
+        <mesh position={[0, -0.01, 0.038]}>
+          <cylinderGeometry args={[0.014, 0.014, 0.015, 8]} />
+          <meshStandardMaterial color="#2D1B0E" />
+        </mesh>
+        <mesh position={[0, -0.028, 0.038]}>
+          <boxGeometry args={[0.01, 0.02, 0.015]} />
           <meshStandardMaterial color="#2D1B0E" />
         </mesh>
       </group>
@@ -336,30 +332,29 @@ export function Padlock() {
 // ─────────────────────────────────────────────────────────────
 export function Calendar() {
   return (
-    <InteractiveObject panelId="calendar" position={[1.5, 1.6, -3.85]} floatAmplitude={0.025}>
+    <InteractiveObject panelId="calendar" position={[1.5, 1.55, -4.92]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
       <group>
-        {/* Corps principal */}
         <mesh castShadow>
-          <boxGeometry args={[0.55, 0.65, 0.04]} />
+          <boxGeometry args={[0.52, 0.62, 0.03]} />
           <meshStandardMaterial color="#F5F0E8" roughness={0.8} />
         </mesh>
         {/* Entête rouge */}
-        <mesh position={[0, 0.24, 0.021]}>
-          <boxGeometry args={[0.55, 0.17, 0.01]} />
+        <mesh position={[0, 0.23, 0.017]}>
+          <boxGeometry args={[0.52, 0.16, 0.008]} />
           <meshStandardMaterial color="#E74C3C" roughness={0.7} />
         </mesh>
         {/* Anneaux */}
-        {[-0.15, 0, 0.15].map((x, i) => (
-          <mesh key={i} position={[x, 0.34, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.03, 0.01, 8, 16]} />
+        {[-0.14, 0, 0.14].map((x, i) => (
+          <mesh key={i} position={[x, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.028, 0.01, 8, 16]} />
             <meshStandardMaterial color="#888" metalness={0.8} />
           </mesh>
         ))}
-        {/* Grille des jours */}
+        {/* Grille jours */}
         {[...Array(5)].map((_, row) =>
           [...Array(7)].map((_, col) => (
-            <mesh key={`${row}-${col}`} position={[-0.22 + col * 0.075, 0.08 - row * 0.1, 0.022]}>
-              <boxGeometry args={[0.06, 0.07, 0.005]} />
+            <mesh key={`${row}-${col}`} position={[-0.21 + col * 0.072, 0.07 - row * 0.095, 0.02]}>
+              <boxGeometry args={[0.058, 0.066, 0.004]} />
               <meshStandardMaterial
                 color={row === 2 && col === 3 ? '#3B82F6' : '#E8E0D0'}
                 roughness={0.9}
@@ -379,48 +374,40 @@ export function Plant() {
   const leavesRef = useRef()
   useFrame(({ clock }) => {
     if (leavesRef.current) {
-      leavesRef.current.rotation.y = Math.sin(clock.elapsedTime * 0.5) * 0.05
+      leavesRef.current.rotation.y = Math.sin(clock.elapsedTime * 0.4) * 0.04
     }
   })
 
   return (
-    <InteractiveObject panelId="plant" position={[0.2, 0.85, -3.85]} floatAmplitude={0.02}>
+    <InteractiveObject panelId="plant" position={[0.5, 1.1, -4.80]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
       <group>
-        {/* Pot en terre cuite */}
-        <mesh position={[0, -0.15, 0]} castShadow>
-          <cylinderGeometry args={[0.1, 0.08, 0.25, 12]} />
+        <mesh position={[0, -0.14, 0]} castShadow>
+          <cylinderGeometry args={[0.1, 0.08, 0.24, 12]} />
           <meshStandardMaterial color="#C1440E" roughness={0.85} />
         </mesh>
-        {/* Rebord du pot */}
-        <mesh position={[0, -0.02, 0]}>
-          <torusGeometry args={[0.105, 0.015, 8, 16]} />
+        <mesh position={[0, -0.015, 0]}>
+          <torusGeometry args={[0.105, 0.014, 8, 16]} />
           <meshStandardMaterial color="#A0360A" roughness={0.8} />
         </mesh>
-        {/* Terre */}
-        <mesh position={[0, -0.03, 0]}>
-          <cylinderGeometry args={[0.09, 0.09, 0.03, 12]} />
+        <mesh position={[0, -0.025, 0]}>
+          <cylinderGeometry args={[0.09, 0.09, 0.025, 12]} />
           <meshStandardMaterial color="#3D2B1F" roughness={1} />
         </mesh>
-        {/* Tige */}
         <mesh position={[0, 0.1, 0]}>
-          <cylinderGeometry args={[0.015, 0.015, 0.3, 8]} />
+          <cylinderGeometry args={[0.013, 0.013, 0.28, 8]} />
           <meshStandardMaterial color="#5C8A3C" roughness={0.8} />
         </mesh>
-        {/* Feuilles cluster */}
         <group ref={leavesRef} position={[0, 0.22, 0]}>
           {[
-            [0, 0, 0, 0.18],
-            [0.12, 0.08, 0.8, 0.14],
-            [-0.1, 0.06, -0.7, 0.13],
-            [0.08, -0.05, 1.8, 0.15],
-            [-0.06, 0.12, 2.5, 0.12],
+            [0, 0, 0, 0.17],
+            [0.11, 0.07, 0.8, 0.13],
+            [-0.09, 0.05, -0.7, 0.12],
+            [0.07, -0.04, 1.8, 0.14],
+            [-0.05, 0.11, 2.5, 0.11],
           ].map(([x, y, rot, r], i) => (
             <mesh key={i} position={[x, y, 0]} rotation={[0.3, rot, 0.2]}>
               <sphereGeometry args={[r, 8, 6]} />
-              <meshStandardMaterial
-                color={i % 2 === 0 ? '#2D6A4F' : '#40916C'}
-                roughness={0.7}
-              />
+              <meshStandardMaterial color={i % 2 === 0 ? '#2D6A4F' : '#40916C'} roughness={0.7} />
             </mesh>
           ))}
         </group>
@@ -434,41 +421,40 @@ export function Plant() {
 // ─────────────────────────────────────────────────────────────
 export function Painting() {
   return (
-    <InteractiveObject panelId="painting" position={[-1.5, 2.5, -3.88]} floatAmplitude={0.01}>
+    <InteractiveObject panelId="painting" position={[-1.5, 2.5, -4.92]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
       <group>
         {/* Cadre */}
         <mesh castShadow>
-          <boxGeometry args={[1.0, 0.75, 0.05]} />
+          <boxGeometry args={[1.0, 0.72, 0.04]} />
           <meshStandardMaterial color="#8B5E3C" roughness={0.7} metalness={0.1} />
         </mesh>
-        {/* Toile intérieure */}
-        <mesh position={[0, 0, 0.026]}>
-          <boxGeometry args={[0.88, 0.63, 0.01]} />
+        {/* Toile */}
+        <mesh position={[0, 0, 0.022]}>
+          <boxGeometry args={[0.86, 0.58, 0.01]} />
           <meshStandardMaterial color="#1A0A3E" roughness={0.9} />
         </mesh>
-        {/* Éléments de design abstraits */}
-        <mesh position={[-0.2, 0.1, 0.033]}>
-          <circleGeometry args={[0.15, 32]} />
-          <meshStandardMaterial color="#A855F7" roughness={0.5} emissive="#A855F7" emissiveIntensity={0.3} />
+        {/* Éléments graphiques abstraits */}
+        <mesh position={[-0.18, 0.09, 0.03]}>
+          <circleGeometry args={[0.14, 32]} />
+          <meshStandardMaterial color="#A855F7" roughness={0.4} emissive="#A855F7" emissiveIntensity={0.4} />
         </mesh>
-        <mesh position={[0.15, -0.05, 0.033]}>
-          <circleGeometry args={[0.1, 32]} />
-          <meshStandardMaterial color="#EC4899" roughness={0.5} emissive="#EC4899" emissiveIntensity={0.3} />
+        <mesh position={[0.14, -0.04, 0.03]}>
+          <circleGeometry args={[0.09, 32]} />
+          <meshStandardMaterial color="#EC4899" roughness={0.4} emissive="#EC4899" emissiveIntensity={0.4} />
         </mesh>
-        <mesh position={[0.1, 0.18, 0.033]} rotation={[0, 0, Math.PI / 4]}>
-          <boxGeometry args={[0.12, 0.12, 0.005]} />
-          <meshStandardMaterial color="#F59E0B" roughness={0.5} emissive="#F59E0B" emissiveIntensity={0.2} />
+        <mesh position={[0.1, 0.17, 0.03]} rotation={[0, 0, Math.PI / 4]}>
+          <boxGeometry args={[0.11, 0.11, 0.004]} />
+          <meshStandardMaterial color="#F59E0B" roughness={0.4} emissive="#F59E0B" emissiveIntensity={0.25} />
         </mesh>
-        {/* Lignes décoratives */}
-        {[-0.25, -0.1, 0.05, 0.2, 0.35].map((x, i) => (
-          <mesh key={i} position={[x - 0.05, -0.22, 0.033]}>
-            <boxGeometry args={[0.02, 0.12, 0.005]} />
+        {[-0.28, -0.14, 0, 0.14, 0.28].map((x, i) => (
+          <mesh key={i} position={[x, -0.22, 0.03]}>
+            <boxGeometry args={[0.018, 0.1, 0.004]} />
             <meshStandardMaterial color={['#A855F7','#EC4899','#3B82F6','#F59E0B','#22C55E'][i]} />
           </mesh>
         ))}
         {/* Clou */}
-        <mesh position={[0, 0.4, -0.05]}>
-          <cylinderGeometry args={[0.008, 0.008, 0.04, 8]} />
+        <mesh position={[0, 0.38, -0.04]}>
+          <cylinderGeometry args={[0.007, 0.007, 0.035, 8]} />
           <meshStandardMaterial color="#999" metalness={0.9} />
         </mesh>
       </group>
@@ -477,36 +463,99 @@ export function Painting() {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  OBJET 5 : CHIPS (Next-buy)
+//  OBJET 5 : CADDIE / PANIER D'ACHAT (Next-buy)
+//  Reconnaissable immédiatement — panier de supermarché stylisé
 // ─────────────────────────────────────────────────────────────
-export function Chips() {
+export function ShoppingCart() {
   return (
-    <InteractiveObject panelId="chips" position={[2.5, 0.88, -3.2]} floatAmplitude={0.035}>
-      <group>
-        {/* Sachet — corps */}
-        <mesh castShadow>
-          <cylinderGeometry args={[0.09, 0.1, 0.35, 12]} />
-          <meshStandardMaterial color="#F97316" roughness={0.6} />
+    <InteractiveObject panelId="chips" position={[2.6, 1, -4]} floatAmplitude={0} staticRotation={[0, 0.3, 0]}>
+      <group scale={0.9}>
+        {/* Panier — fond */}
+        <mesh position={[0, 0, 0]} castShadow>
+          <boxGeometry args={[0.32, 0.02, 0.22]} />
+          <meshStandardMaterial color="#1A6FBF" metalness={0.7} roughness={0.3} />
         </mesh>
-        {/* Haut scellé */}
-        <mesh position={[0, 0.2, 0]} rotation={[Math.PI, 0, 0]}>
-          <coneGeometry args={[0.09, 0.06, 12]} />
-          <meshStandardMaterial color="#EA6700" roughness={0.5} />
+        {/* Panier — parois (grille simulée) côté avant */}
+        <mesh position={[0, 0.1, 0.11]}>
+          <boxGeometry args={[0.32, 0.2, 0.015]} />
+          <meshStandardMaterial color="#1A6FBF" metalness={0.7} roughness={0.3} wireframe />
         </mesh>
-        {/* Bas arrondi */}
-        <mesh position={[0, -0.19, 0]}>
-          <sphereGeometry args={[0.1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#F97316" roughness={0.6} />
+        {/* Côté arrière */}
+        <mesh position={[0, 0.1, -0.11]}>
+          <boxGeometry args={[0.32, 0.2, 0.015]} />
+          <meshStandardMaterial color="#1A6FBF" metalness={0.7} roughness={0.3} wireframe />
         </mesh>
-        {/* Logo / bande */}
-        <mesh position={[0, 0.02, 0.1]}>
-          <planeGeometry args={[0.14, 0.18]} />
-          <meshStandardMaterial color="#FEF3C7" roughness={0.8} />
+        {/* Côté gauche */}
+        <mesh position={[-0.16, 0.1, 0]}>
+          <boxGeometry args={[0.015, 0.2, 0.22]} />
+          <meshStandardMaterial color="#1A6FBF" metalness={0.7} roughness={0.3} wireframe />
         </mesh>
-        {/* Texte fictif — bande rouge */}
-        <mesh position={[0, 0.02, 0.101]}>
-          <planeGeometry args={[0.12, 0.04]} />
-          <meshStandardMaterial color="#EF4444" roughness={0.8} />
+        {/* Côté droit */}
+        <mesh position={[0.16, 0.1, 0]}>
+          <boxGeometry args={[0.015, 0.2, 0.22]} />
+          <meshStandardMaterial color="#1A6FBF" metalness={0.7} roughness={0.3} wireframe />
+        </mesh>
+
+        {/* Bords solides haut du panier */}
+        <mesh position={[0, 0.21, 0.11]}>
+          <boxGeometry args={[0.34, 0.018, 0.018]} />
+          <meshStandardMaterial color="#1558A0" metalness={0.8} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0.21, -0.11]}>
+          <boxGeometry args={[0.34, 0.018, 0.018]} />
+          <meshStandardMaterial color="#1558A0" metalness={0.8} roughness={0.2} />
+        </mesh>
+        <mesh position={[-0.16, 0.21, 0]}>
+          <boxGeometry args={[0.018, 0.018, 0.24]} />
+          <meshStandardMaterial color="#1558A0" metalness={0.8} roughness={0.2} />
+        </mesh>
+        <mesh position={[0.16, 0.21, 0]}>
+          <boxGeometry args={[0.018, 0.018, 0.24]} />
+          <meshStandardMaterial color="#1558A0" metalness={0.8} roughness={0.2} />
+        </mesh>
+
+        {/* Tige de poussée (handle) */}
+        <mesh position={[0, 0.33, -0.11]} rotation={[0, 0, 0]}>
+          <boxGeometry args={[0.32, 0.025, 0.025]} />
+          <meshStandardMaterial color="#0D3F7A" metalness={0.8} roughness={0.2} />
+        </mesh>
+        {/* Montants handle */}
+        {[-0.14, 0.14].map((x, i) => (
+          <mesh key={i} position={[x, 0.27, -0.11]}>
+            <boxGeometry args={[0.018, 0.12, 0.018]} />
+            <meshStandardMaterial color="#0D3F7A" metalness={0.8} roughness={0.2} />
+          </mesh>
+        ))}
+
+        {/* Tige avant inclinée */}
+        <mesh position={[0, -0.06, 0.18]} rotation={[0.55, 0, 0]}>
+          <boxGeometry args={[0.3, 0.015, 0.015]} />
+          <meshStandardMaterial color="#1558A0" metalness={0.8} roughness={0.2} />
+        </mesh>
+
+        {/* Roues avant */}
+        {[-0.12, 0.12].map((x, i) => (
+          <mesh key={i} position={[x, -0.14, 0.22]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.035, 0.035, 0.025, 12]} />
+            <meshStandardMaterial color="#333" metalness={0.6} roughness={0.4} />
+          </mesh>
+        ))}
+        {/* Roues arrière */}
+        {[-0.12, 0.12].map((x, i) => (
+          <mesh key={i} position={[x, -0.14, -0.13]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.035, 0.035, 0.025, 12]} />
+            <meshStandardMaterial color="#333" metalness={0.6} roughness={0.4} />
+          </mesh>
+        ))}
+
+        {/* Contenu du panier — quelques produits */}
+        <mesh position={[-0.06, 0.14, 0.02]}>
+          <boxGeometry args={[0.1, 0.12, 0.08]} />
+          <meshStandardMaterial color="#F97316" roughness={0.7} />
+        </mesh>
+        <mesh position={[0.07, 0.12, -0.02]}>
+          <cylinderGeometry args={[0.04, 0.04, 0.11, 10]} />
+          <meshStandardMaterial color="#EF4444" roughness={0.7} />
         </mesh>
       </group>
     </InteractiveObject>
@@ -514,40 +563,34 @@ export function Chips() {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  OBJET 6 : LIVRE ALICE
+//  OBJET 6 : LIVRE ALICE (étagère murale)
 // ─────────────────────────────────────────────────────────────
 export function Book() {
   return (
-    <InteractiveObject panelId="book" position={[-4.2, 2.84, -3.9]} floatAmplitude={0.025}>
-      <group rotation={[0, 0.15, 0]}>
-        {/* Couverture avant */}
-        <mesh position={[0, 0, 0.07]} castShadow>
-          <boxGeometry args={[0.26, 0.36, 0.02]} />
+    <InteractiveObject panelId="book" position={[-4.2, 3.02, -4.92]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
+      <group rotation={[0, 0.12, 0]}>
+        <mesh position={[0, 0, 0.065]} castShadow>
+          <boxGeometry args={[0.25, 0.35, 0.018]} />
           <meshStandardMaterial color="#EC4899" roughness={0.7} />
         </mesh>
-        {/* Pages */}
         <mesh castShadow>
-          <boxGeometry args={[0.24, 0.34, 0.12]} />
+          <boxGeometry args={[0.23, 0.33, 0.11]} />
           <meshStandardMaterial color="#FAF7F0" roughness={0.95} />
         </mesh>
-        {/* Couverture arrière */}
-        <mesh position={[0, 0, -0.07]}>
-          <boxGeometry args={[0.26, 0.36, 0.02]} />
+        <mesh position={[0, 0, -0.065]}>
+          <boxGeometry args={[0.25, 0.35, 0.018]} />
           <meshStandardMaterial color="#BE185D" roughness={0.7} />
         </mesh>
-        {/* Dos du livre */}
-        <mesh position={[-0.14, 0, 0]}>
-          <boxGeometry args={[0.02, 0.36, 0.16]} />
+        <mesh position={[-0.132, 0, 0]}>
+          <boxGeometry args={[0.018, 0.35, 0.145]} />
           <meshStandardMaterial color="#9D174D" roughness={0.6} />
         </mesh>
-        {/* Titre (bande dorée) */}
-        <mesh position={[0.01, 0.05, 0.082]}>
-          <planeGeometry args={[0.2, 0.06]} />
-          <meshStandardMaterial color="#F59E0B" roughness={0.5} emissive="#F59E0B" emissiveIntensity={0.1} />
+        <mesh position={[0.01, 0.04, 0.075]}>
+          <planeGeometry args={[0.18, 0.055]} />
+          <meshStandardMaterial color="#F59E0B" roughness={0.5} emissive="#F59E0B" emissiveIntensity={0.12} />
         </mesh>
-        {/* Décoration — lapin blanc silhouette */}
-        <mesh position={[0.01, -0.06, 0.082]}>
-          <circleGeometry args={[0.04, 16]} />
+        <mesh position={[0.01, -0.055, 0.075]}>
+          <circleGeometry args={[0.038, 16]} />
           <meshStandardMaterial color="#FEF3C7" roughness={0.8} />
         </mesh>
       </group>
@@ -563,66 +606,57 @@ export function Laptop() {
 
   useFrame(({ clock }) => {
     if (screenRef.current) {
-      // Légère pulsation de l'écran
       screenRef.current.material.emissiveIntensity =
-        0.4 + Math.sin(clock.elapsedTime * 1.5) * 0.08
+        0.45 + Math.sin(clock.elapsedTime * 1.4) * 0.07
     }
   })
 
   return (
-    <InteractiveObject panelId="laptop" position={[1.5, 0.9, -3.1]} floatAmplitude={0.02}>
+    <InteractiveObject panelId="laptop" position={[1.5, 0.88, -4.1]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
       <group>
-        {/* Base (clavier) */}
+        {/* Base clavier */}
         <mesh position={[0, -0.02, 0.1]} castShadow>
-          <boxGeometry args={[0.7, 0.04, 0.48]} />
+          <boxGeometry args={[0.68, 0.038, 0.46]} />
           <meshStandardMaterial color="#2D2D2D" roughness={0.4} metalness={0.6} />
         </mesh>
         {/* Pavé tactile */}
-        <mesh position={[0, -0.001, 0.26]}>
-          <boxGeometry args={[0.22, 0.003, 0.14]} />
+        <mesh position={[0, 0, 0.25]}>
+          <boxGeometry args={[0.21, 0.003, 0.13]} />
           <meshStandardMaterial color="#3A3A3A" roughness={0.3} metalness={0.5} />
         </mesh>
-        {/* Touches (rangées) */}
-        {[-0.12, -0.03, 0.06, 0.15].map((z, ri) =>
+        {/* Rangées de touches */}
+        {[-0.11, -0.02, 0.07, 0.14].map((z, ri) =>
           [...Array(10)].map((_, ci) => (
-            <mesh key={`${ri}-${ci}`} position={[-0.27 + ci * 0.06, 0.022, z]}>
-              <boxGeometry args={[0.05, 0.008, 0.045]} />
+            <mesh key={`${ri}-${ci}`} position={[-0.26 + ci * 0.058, 0.021, z]}>
+              <boxGeometry args={[0.048, 0.007, 0.042]} />
               <meshStandardMaterial color="#1A1A1A" roughness={0.5} />
             </mesh>
           ))
         )}
         {/* Charnière */}
-        <mesh position={[0, 0, -0.14]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.6, 12]} />
+        <mesh position={[0, 0.018, -0.14]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.018, 0.018, 0.58, 12]} />
           <meshStandardMaterial color="#555" metalness={0.8} roughness={0.2} />
         </mesh>
-        {/* Écran (lid) — légèrement ouvert */}
-        <group position={[0, 0.02, -0.14]} rotation={[-1.15, 0, 0]}>
-          {/* Cadre écran */}
-          <mesh position={[0, 0.22, 0]} castShadow>
-            <boxGeometry args={[0.7, 0.45, 0.025]} />
+        {/* Écran — ouvert ~110° */}
+        <group position={[0, 0.018, -0.14]} rotation={[-1.1, 0, 0]}>
+          <mesh position={[0, 0.21, 0]} castShadow>
+            <boxGeometry args={[0.68, 0.43, 0.022]} />
             <meshStandardMaterial color="#2D2D2D" roughness={0.4} metalness={0.6} />
           </mesh>
-          {/* Dalle */}
-          <mesh ref={screenRef} position={[0, 0.22, 0.013]}>
-            <boxGeometry args={[0.63, 0.38, 0.005]} />
+          <mesh ref={screenRef} position={[0, 0.21, 0.012]}>
+            <boxGeometry args={[0.61, 0.37, 0.004]} />
             <meshStandardMaterial
-              color="#0a0a1a"
-              emissive="#4F7CFF"
-              emissiveIntensity={0.4}
-              roughness={0.1}
+              color="#050510"
+              emissive="#3B6FFF"
+              emissiveIntensity={0.45}
+              roughness={0.05}
             />
           </mesh>
-          {/* Logo pomme fictif */}
-          <mesh position={[0, 0.22, -0.013]}>
-            <circleGeometry args={[0.04, 16]} />
-            <meshStandardMaterial
-              color="#ccc"
-              metalness={0.6}
-              roughness={0.3}
-              emissive="#aaa"
-              emissiveIntensity={0.2}
-            />
+          {/* Logo dos */}
+          <mesh position={[0, 0.21, -0.012]}>
+            <circleGeometry args={[0.038, 16]} />
+            <meshStandardMaterial color="#ccc" metalness={0.6} roughness={0.3} emissive="#bbb" emissiveIntensity={0.15} />
           </mesh>
         </group>
       </group>

@@ -1,11 +1,11 @@
 import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Environment, Stars } from '@react-three/drei'
+import { OrbitControls, Environment } from '@react-three/drei'
 import { WarmLights } from './Lights'
 import { CameraController } from './Camera'
 import {
-  Room, Desk, Bed, Shelf, Window, Chair, Rug, DeskLamp, DecorPlant,
-  Padlock, Calendar, Plant, Painting, Chips, Book, Laptop
+  Room, Desk, Bed, Shelf, Chair, Rug, DeskLamp, DecorPlant,
+  Padlock, Calendar, Plant, Painting, ShoppingCart, Book, Laptop
 } from './objects/RoomObjects'
 import { useStore } from '../store/useStore'
 
@@ -13,40 +13,33 @@ function SceneContent() {
   const isLoaded = useStore(s => s.isLoaded)
   const setLoaded = useStore(s => s.setLoaded)
 
-  // Déclenche le flag "chargé" après le premier rendu
   if (!isLoaded) setTimeout(setLoaded, 100)
 
   return (
     <>
       <CameraController />
       <WarmLights />
-
-      {/* Environnement pour les reflets ambiants */}
       <Environment preset="apartment" />
 
-      {/* Étoiles légères pour le plafond */}
-      <Stars radius={5} depth={2} count={80} factor={0.3} saturation={0} fade speed={0.5} />
-
-      {/* ── Structure de la chambre ── */}
+      {/* Structure chambre */}
       <Room />
       <Desk />
       <Bed />
       <Shelf />
-      <Window />
       <Chair />
       <Rug />
       <DeskLamp />
 
-      {/* Plantes décoratives non interactives */}
-      <DecorPlant position={[5.2, 0, -3.5]} scale={1.2} />
-      <DecorPlant position={[-5.5, 2.84, -3.9]} scale={0.8} />
+      {/* Plantes déco */}
+      <DecorPlant position={[4.8, 0, -4.7]} scale={1.3} />
+      <DecorPlant position={[-5.5, 2.82, -4.92]} scale={0.75} />
 
-      {/* ── 7 Objets interactifs ── */}
+      {/* 7 objets interactifs */}
       <Padlock />
       <Calendar />
       <Plant />
       <Painting />
-      <Chips />
+      <ShoppingCart />
       <Book />
       <Laptop />
     </>
@@ -62,7 +55,7 @@ export function Scene3D() {
       camera={{ position: [0, 2.2, 6.5], fov: 55, near: 0.1, far: 100 }}
       gl={{
         antialias: true,
-        toneMapping: 3, // ACESFilmicToneMapping
+        toneMapping: 3,
         toneMappingExposure: 1.1,
         powerPreference: 'high-performance',
       }}
@@ -73,7 +66,6 @@ export function Scene3D() {
         <SceneContent />
       </Suspense>
 
-      {/* Contrôles orbitaux — désactivés quand un panel est ouvert */}
       <OrbitControls
         enabled={!activePanel}
         enablePan={false}

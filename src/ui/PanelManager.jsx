@@ -7,7 +7,6 @@ const PROJECT_PANELS = ['padlock', 'calendar', 'plant', 'painting', 'chips', 'bo
 
 export function PanelManager() {
   const activePanel = useStore(s => s.activePanel)
-
   return (
     <AnimatePresence mode="wait">
       {activePanel && (
