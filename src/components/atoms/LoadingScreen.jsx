@@ -41,7 +41,7 @@ export function LoadingScreen({ visible }) {
               Paul Ramet
             </h1>
             <p className="font-mono text-cozy-amber/60 text-sm mt-2 tracking-widest uppercase">
-              Portfolio · 2025
+              Portfolio · 2026
             </p>
           </motion.div>
 

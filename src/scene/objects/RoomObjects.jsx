@@ -72,7 +72,7 @@ export function Room() {
         <meshStandardMaterial color="#6B4423" roughness={0.6} />
       </mesh>
       {/* Poignée de porte */}
-      <mesh position={[-5.73, 1.3, 2.15]} rotation={[0, 0, Math.PI / 2]}>
+      <mesh position={[-5.8, 1.3, 2.15]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.025, 0.025, 0.12, 12]} />
         <meshStandardMaterial color="#D4A853" metalness={0.9} roughness={0.1} />
       </mesh>
@@ -112,7 +112,7 @@ export function Desk() {
 // ─────────────────────────────────────────────────────────────
 export function Bed() {
   return (
-    <group position={[-3, 0, -2]}>
+    <group position={[-3, 0, -2.9]}>
       {/* Cadre */}
       <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
         <boxGeometry args={[2.2, 0.28, 3.5]} />
@@ -293,35 +293,59 @@ export function Padlock() {
   return (
     <InteractiveObject
       panelId="padlock"
-      position={[-5.62, 1.3, 2.1]}
+      position={[-5.8, 1.2, 2.15]}
       floatAmplitude={0}
       staticRotation={[0, Math.PI / 2, 0]}
     >
       <group rotation={[0, 0, 0]}>
-        {/* Corps principal du cadenas */}
+        
+        {/* CORPS PRINCIPAL - Laiton (Brass) */}
         <mesh position={[0, 0, 0]} castShadow>
           <boxGeometry args={[0.13, 0.14, 0.07]} />
-          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.15} />
+          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.2} />
         </mesh>
-        {/* Arrondi bas du corps */}
-        <mesh position={[0, -0.04, 0]}>
-          <cylinderGeometry args={[0.065, 0.065, 0.07, 16]} />
-          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.15} />
+        
+        {/* ARRINDI BAS DU CORPS */}
+        {/* Couché sur l'axe Z pour s'aligner parfaitement sous la boîte */}
+        <mesh position={[0, -0.07, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.065, 0.065, 0.07, 32]} />
+          <meshStandardMaterial color="#D4A853" metalness={0.85} roughness={0.2} />
         </mesh>
-        {/* Anse (U) */}
-        <mesh position={[0, 0.13, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.055, 0.018, 8, 16, Math.PI]} />
-          <meshStandardMaterial color="#B8860B" metalness={0.92} roughness={0.08} />
-        </mesh>
-        {/* Trou de serrure */}
-        <mesh position={[0, -0.01, 0.038]}>
-          <cylinderGeometry args={[0.014, 0.014, 0.015, 8]} />
-          <meshStandardMaterial color="#2D1B0E" />
-        </mesh>
-        <mesh position={[0, -0.028, 0.038]}>
-          <boxGeometry args={[0.01, 0.02, 0.015]} />
-          <meshStandardMaterial color="#2D1B0E" />
-        </mesh>
+
+        {/* ANSE (U) - Acier (Silver) */}
+        <group>
+          {/* Courbe du haut */}
+          <mesh position={[0, 0.12, 0]}>
+            <torusGeometry args={[0.045, 0.015, 16, 32, Math.PI]} />
+            <meshStandardMaterial color="#E5E7EB" metalness={0.9} roughness={0.15} />
+          </mesh>
+          {/* Jambe gauche */}
+          <mesh position={[-0.045, 0.095, 0]}>
+            <cylinderGeometry args={[0.015, 0.015, 0.05, 16]} />
+            <meshStandardMaterial color="#E5E7EB" metalness={0.9} roughness={0.15} />
+          </mesh>
+          {/* Jambe droite (plus longue pour s'ancrer dans le corps) */}
+          <mesh position={[0.045, 0.08, 0]}>
+            <cylinderGeometry args={[0.015, 0.015, 0.08, 16]} />
+            <meshStandardMaterial color="#E5E7EB" metalness={0.9} roughness={0.15} />
+          </mesh>
+        </group>
+
+        {/* TROU DE SERRURE - Face avant */}
+        {/* Avancé à z=0.036 pour éviter le Z-fighting avec la face avant du corps (0.035) */}
+        <group position={[0, -0.02, 0.036]}>
+          {/* Cercle supérieur */}
+          <mesh position={[0, 0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.008, 0.008, 0.005, 16]} />
+            <meshStandardMaterial color="#1A1A1A" roughness={0.9} />
+          </mesh>
+          {/* Fente inférieure */}
+          <mesh position={[0, 0.002, 0]}>
+            <boxGeometry args={[0.006, 0.02, 0.005]} />
+            <meshStandardMaterial color="#1A1A1A" roughness={0.9} />
+          </mesh>
+        </group>
+        
       </group>
     </InteractiveObject>
   )
