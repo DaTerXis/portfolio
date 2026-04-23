@@ -22,7 +22,8 @@ export const PROJECTS = {
       'Audit de vulnérabilités XSS et SQLi',
       'outils développeur du navigateur',
       'Rapport de pentesting complet',
-    ]
+    ],
+    brief: '/portfolio/briefs/cybersec-brief.pdf',
   },
 
   calendar: {
@@ -44,7 +45,9 @@ export const PROJECTS = {
       'Interface responsive avec Tailwind CSS',
       'Conteneurisation Docker complète',
       'Système d\'authentification utilisateur',
-    ]
+    ],
+    video: '/portfolio/videos/etodo-demo.mp4',
+    brief: '/portfolio/briefs/etodo-brief.pdf',
   },
 
   plant: {
@@ -66,7 +69,9 @@ export const PROJECTS = {
       '🥉 3ème place de la promotion',
       'Architecture base de données relationnelle',
       'Intégration API mobilité douce',
-    ]
+    ],
+    video: '/portfolio/videos/hackathon-demo.mp4',
+    brief: '/portfolio/briefs/hackathon-brief.pdf',
   },
 
   painting: {
@@ -88,7 +93,9 @@ export const PROJECTS = {
       'Messagerie temps réel avec Supabase',
       'Système d\'amis et de profils',
       'Design UI/UX complet',
-    ]
+    ],
+    video: '/portfolio/videos/social-demo.mp4',
+    brief: '/portfolio/briefs/social-brief.pdf',
   },
 
   chips: {
@@ -109,7 +116,8 @@ export const PROJECTS = {
     highlights: [
       'Algorithme de recommandation',
       'schéma propre et visuel',
-    ]
+    ],
+    brief: '/portfolio/briefs/nextbuy-brief.pdf',
   },
 
   book: {
@@ -131,7 +139,14 @@ export const PROJECTS = {
       'Animations CSS avancées',
       'Effets visuels avec Canvas',
       'Expérience narrative interactive',
-    ]
+    ],
+    screens: [
+    '/portfolio/screens/alice-1.jpg',
+    '/portfolio/screens/alice-2.jpg',
+    '/portfolio/screens/alice-3.jpg',
+    ],
+    canva: '/portfolio/alice_canva.pdf',
+    brief: '/portfolio/briefs/alice-brief.pdf',
   }
 }
 
