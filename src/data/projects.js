@@ -58,7 +58,7 @@ export const PROJECTS = {
     color: '#22c55e',
     colorDim: '#14532d',
     tags: ['API REST', 'SQL', 'Data', 'JavaScript'],
-    date: '2025',
+    date: '2026',
     description:
       "Hackathon : web application de visualisation de données écologiques par commune. Modélisation de la base de données relationnelle et développement des requêtes API pour les indicateurs de mobilité douce.",
     what_i_learned:
@@ -82,7 +82,7 @@ export const PROJECTS = {
     color: '#a855f7',
     colorDim: '#581c87',
     tags: ['React', 'Node.js', 'Supabase', 'Design'],
-    date: '2025',
+    date: '2026',
     description:
       "Création d'un MVP de réseau social avec fonctionnalités clés : profil utilisateur, messagerie privée en temps réel et système de gestion d'amis. Stack moderne React / Node.js / Supabase.",
     what_i_learned:
@@ -106,7 +106,7 @@ export const PROJECTS = {
     color: '#f97316',
     colorDim: '#7c2d12',
     tags: ['Python', 'Données brutes', 'visualisation'],
-    date: '2025',
+    date: '2026',
     description:
       "notebook de recommandation d'achats. Projet explorant les algorithmes de suggestion et l'expérience utilisateur pour guider les décisions d'achat.",
     what_i_learned:
@@ -127,8 +127,8 @@ export const PROJECTS = {
     emoji: '🤖',
     color: '#ec4899',
     colorDim: '#831843',
-    tags: ['Python', 'NLP', 'NLTK', 'spaCy', 'scikit-learn', 'CLI'],
-    date: '2025',
+    tags: ['Python', 'NLP', 'NLTK', 'spaCy', 'scikit-learn'],
+    date: '2026',
     description:
       "Développement d'un moteur de traitement du langage naturel (NLP) en ligne de commande. L'outil analyse des livres entiers (Projet Gutenberg) pour générer automatiquement des fiches de synthèse (book cards) comprenant la diversité lexicale, l'extraction d'entités et les thèmes principaux.",
     what_i_learned:
