@@ -20,47 +20,76 @@ function VideoPlayer({ url }) {
 
 function ScreenGallery({ screens }) {
   const [current, setCurrent] = useState(0)
+  const [isZoomed, setIsZoomed] = useState(false)
+
   return (
-    <div className="space-y-3">
-      <div className="relative w-full rounded-xl overflow-hidden bg-cozy-surface border border-cozy-border/50">
-        <img
-          src={screens[current]}
-          alt={`Screenshot ${current + 1}`}
-          className="w-full object-cover max-h-64"
-        />
-        {/* Flèches navigation */}
+    <>
+      <div className="space-y-3">
+        {/* Conteneur principal */}
+        <div 
+          className="relative w-full rounded-xl overflow-hidden bg-cozy-surface border border-cozy-border/50 cursor-zoom-in group"
+          onClick={() => setIsZoomed(true)}
+        >
+          <img
+            src={screens[current]}
+            alt={`Screenshot ${current + 1}`}
+            className="w-full object-cover max-h-64 transition-transform duration-300 group-hover:scale-105"
+          />
+          
+          {screens.length > 1 && (
+            <>
+              <button
+                onClick={(e) => { e.stopPropagation(); setCurrent(i => (i - 1 + screens.length) % screens.length); }}
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center z-10"
+              >
+                ‹
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); setCurrent(i => (i + 1) % screens.length); }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center z-10"
+              >
+                ›
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Miniatures */}
         {screens.length > 1 && (
-          <>
-            <button
-              onClick={() => setCurrent(i => (i - 1 + screens.length) % screens.length)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-all"
-            >
-              ‹
-            </button>
-            <button
-              onClick={() => setCurrent(i => (i + 1) % screens.length)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-all"
-            >
-              ›
-            </button>
-          </>
+          <div className="flex gap-2 overflow-x-auto pb-2 custom-scroll">
+            {screens.map((s, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`flex-shrink-0 w-16 h-12 rounded-md overflow-hidden border-2 ${current === i ? 'border-cozy-amber' : 'border-transparent opacity-50'}`}
+              >
+                <img src={s} className="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
         )}
       </div>
-      {/* Dots */}
-      {screens.length > 1 && (
-        <div className="flex justify-center gap-1.5">
-          {screens.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-1.5 h-1.5 rounded-full transition-all ${
-                i === current ? 'bg-cozy-amber w-4' : 'bg-cozy-border/60'
-              }`}
-            />
-          ))}
+
+      {/* OVERLAY PLEIN ÉCRAN ULTRA SIMPLE (Sans Framer Motion) */}
+      {isZoomed && (
+        <div
+          onClick={() => setIsZoomed(false)}
+          className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
+        >
+          {/* Bouton fermer */}
+          <button className="absolute top-6 right-6 text-white/50 hover:text-white text-5xl font-light">
+            ×
+          </button>
+
+          {/* Image en grand */}
+          <img
+            src={screens[current]}
+            alt="Screenshot en plein écran"
+            className="max-w-full max-h-full rounded-lg object-contain shadow-2xl"
+          />
         </div>
       )}
-    </div>
+    </>
   )
 }
 

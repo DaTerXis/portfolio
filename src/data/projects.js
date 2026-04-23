@@ -71,7 +71,6 @@ export const PROJECTS = {
       'Intégration API mobilité douce',
     ],
     video: '/portfolio/videos/hackathon-demo.mp4',
-    brief: '/portfolio/briefs/hackathon-brief.pdf',
   },
 
   painting: {
