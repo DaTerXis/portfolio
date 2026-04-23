@@ -2,7 +2,15 @@
  * Éclairage de la chambre cozy.
  * Des spotlights ciblés mettent en avant chaque objet interactif.
  */
+import { useState } from 'react'
+import * as THREE from 'three'
+
 export function WarmLights() {
+  const [cibleTableau] = useState(() => {
+    const obj = new THREE.Object3D()
+    obj.position.set(-1.5, 2.5, -4.92) // La position exacte du tableau
+    return obj
+  })
   return (
     <>
       {/* ── Ambiance générale ── */}
@@ -80,16 +88,19 @@ export function WarmLights() {
         decay={2}
       />
 
-      {/* Tableau au mur */}
+      <primitive object={cibleTableau} />
+
+      {/* 2. Le SpotLight du Tableau */}
       <spotLight
         position={[-1.5, 3.8, -3.5]}
-        target-position={[-1.5, 2.5, -4.92]}
-        intensity={11}
-        angle={0.3}
+        target={cibleTableau}   
+        intensity={15}         
+        angle={0.2}              
         penumbra={0.5}
         color="#ffddff"
-        distance={4.5}
-        decay={2}
+        distance={10}
+        decay={1}
+        castShadow
       />
 
       {/* Caddie (Next-buy) */}

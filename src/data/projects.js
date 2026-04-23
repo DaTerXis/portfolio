@@ -16,11 +16,11 @@ export const PROJECTS = {
       "Projet de cybersécurité web réalisé à Epitech. Exploration des vulnérabilités courantes (XSS, SQLi, CSRF) et mise en place de contre-mesures. Apprentissage des fondamentaux de la sécurité applicative.",
     what_i_learned:
       "J'ai découvert l'importance de la sécurité dès la conception. Penser comme un attaquant change radicalement la façon d'écrire du code.",
-    github: 'https://github.com/DaTerXis',
+    github: 'https://github.com/DaTerXis/cybersec-hack---juice',
     demo: null,
     highlights: [
       'Audit de vulnérabilités XSS et SQLi',
-      'Mise en place d\'headers HTTP sécurisés',
+      'outils développeur du navigateur',
       'Rapport de pentesting complet',
     ]
   },
@@ -98,18 +98,17 @@ export const PROJECTS = {
     emoji: '🛒',
     color: '#f97316',
     colorDim: '#7c2d12',
-    tags: ['JavaScript', 'API', 'UX', 'HTML/CSS'],
+    tags: ['Python', 'Données brutes', 'visualisation'],
     date: '2025',
     description:
-      "Application web de recommandation d'achats. Projet explorant les algorithmes de suggestion et l'expérience utilisateur pour guider les décisions d'achat.",
+      "notebook de recommandation d'achats. Projet explorant les algorithmes de suggestion et l'expérience utilisateur pour guider les décisions d'achat.",
     what_i_learned:
-      "L'UX est aussi important que le code. Un bon algorithme mal présenté ne sert à rien — j'ai appris à penser utilisateur avant tout.",
-    github: 'https://github.com/DaTerXis',
+      "Un schéma peut en dire beaucoup : savoir analyser, trier et mettre en forme des données brutes aide à recontextualiser et à prévoir les comportements des clients.",
+    github: 'https://github.com/DaTerXis/Next-buy',
     demo: null,
     highlights: [
       'Algorithme de recommandation',
-      'Interface intuitive et responsive',
-      'Intégration d\'API produits',
+      'schéma propre et visuel',
     ]
   },
 
@@ -148,7 +147,7 @@ export const PERSONAL = {
   email: 'paul.ramet.pr@gmail.com',
   phone: '07 66 12 68 70',
   github: 'https://github.com/DaTerXis',
-  linkedin: 'https://linkedin.com/in/paul-ramet', // ← à modifier
+  linkedin: 'https://www.linkedin.com/in/paul-ramet-244871399/', 
   cv: '/portfolio/cv.pdf',
   photo: '/portfolio/photo.jpg', // ← place ta photo ici
   seeking: 'Stage de 1 à 3 mois à partir de juin 2026',
@@ -165,7 +164,7 @@ export const SKILLS = {
   langages: ['C', 'Python', 'JavaScript', 'HTML', 'CSS', 'SQL', 'PHP'],
   frameworks: ['React', 'Node.js', 'TailwindCSS', 'Three.js'],
   outils: ['Git / GitHub', 'Docker', 'Supabase', 'VS Code'],
-  soft: ['Travail en équipe', 'Adaptabilité', 'Curiosité', 'Rigueur'],
+  soft: ['Travail en équipe', 'autonomie', 'Curiosité', 'Rigueur', 'créativité'],
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -201,8 +200,8 @@ export const EXPERIENCES = [
   {
     icon: '🎹',
     title: 'Piano & Production musicale',
-    description: 'Pratique du piano depuis 8 ans. Exploration de la production musicale sur logiciel — une discipline qui m\'apprend la précision et la créativité.',
-    tags: ['Créativité', 'Discipline', 'DAW'],
+    description: 'Pratique du piano depuis 8 mois. Exploration de la production musicale sur logiciel et stage d\'apprentisage— une discipline qui m\'apprend la précision et la créativité.',
+    tags: ['Créativité', 'Discipline', 'Logic pro'],
   },
   {
     icon: '✈️',

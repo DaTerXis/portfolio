@@ -445,8 +445,13 @@ export function Plant() {
 // ─────────────────────────────────────────────────────────────
 export function Painting() {
   return (
-    <InteractiveObject panelId="painting" position={[-1.5, 2.5, -4.92]} floatAmplitude={0} staticRotation={[0, 0, 0]}>
-      <group>
+    <InteractiveObject
+      panelId="painting"
+      position={[-1.5, 2.5, -4.92]}
+      floatAmplitude={0}
+      staticRotation={[0, 0, 0]}
+      glowRadius={1}   // ← augmente cette valeur (défaut = 0.52)
+    >      <group>
         {/* Cadre */}
         <mesh castShadow>
           <boxGeometry args={[1.0, 0.72, 0.04]} />
@@ -455,7 +460,7 @@ export function Painting() {
         {/* Toile */}
         <mesh position={[0, 0, 0.022]}>
           <boxGeometry args={[0.86, 0.58, 0.01]} />
-          <meshStandardMaterial color="#1A0A3E" roughness={0.9} />
+          <meshStandardMaterial color="#1A0A3E" roughness={1} />
         </mesh>
         {/* Éléments graphiques abstraits */}
         <mesh position={[-0.18, 0.09, 0.03]}>
