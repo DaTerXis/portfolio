@@ -39,7 +39,7 @@ export const PROJECTS = {
       "Web application full-stack de gestion de tâches pour entreprise. Interface utilisateur moderne avec Tailwind CSS, conteneurisation complète via Docker pour la portabilité du déploiement.",
     what_i_learned:
       "Docker a été une révélation : pouvoir garantir que l'application tourne identiquement partout m'a fait comprendre l'importance de l'infrastructure.",
-    github: 'https://github.com/DaTerXis',
+    github: 'https://github.com/DaTerXis/e-todo',
     demo: null,
     highlights: [
       'Interface responsive avec Tailwind CSS',
@@ -63,7 +63,7 @@ export const PROJECTS = {
       "Hackathon : web application de visualisation de données écologiques par commune. Modélisation de la base de données relationnelle et développement des requêtes API pour les indicateurs de mobilité douce.",
     what_i_learned:
       "Travailler sous pression en équipe avec une deadline serrée. La 3ème place m'a appris que l'exécution rapide vaut mieux que la perfection.",
-    github: 'https://github.com/DaTerXis',
+    github: 'https://github.com/DaTerXis/hackathon-ecologie',
     demo: null,
     highlights: [
       '🥉 3ème place de la promotion',
@@ -87,7 +87,7 @@ export const PROJECTS = {
       "Création d'un MVP de réseau social avec fonctionnalités clés : profil utilisateur, messagerie privée en temps réel et système de gestion d'amis. Stack moderne React / Node.js / Supabase.",
     what_i_learned:
       "La complexité du temps réel m'a surpris. Supabase m'a permis de me concentrer sur le produit plutôt que sur l'infrastructure.",
-    github: 'https://github.com/DaTerXis',
+    github: 'https://github.com/DaTerXis/yowl',
     demo: null,
     highlights: [
       'Messagerie temps réel avec Supabase',
@@ -133,7 +133,7 @@ export const PROJECTS = {
       "Développement d'un moteur de traitement du langage naturel (NLP) en ligne de commande. L'outil analyse des livres entiers (Projet Gutenberg) pour générer automatiquement des fiches de synthèse (book cards) comprenant la diversité lexicale, l'extraction d'entités et les thèmes principaux.",
     what_i_learned:
       "Ce projet m'a plongé au cœur du NLP. J'ai appris à concevoir des pipelines de traitement de texte (nettoyage, tokenisation), à extraire des données pertinentes et à appliquer des modèles de Machine Learning pour la modélisation de sujets.",
-    github: 'https://github.com/DaTerXis',
+    github: 'https://github.com/DaTerXis/alice-in-wonderland',
     demo: null,
     highlights: [
       "Création d'un pipeline NLP complet (Data cleaning, parsing)",
